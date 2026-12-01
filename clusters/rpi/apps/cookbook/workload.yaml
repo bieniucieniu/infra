@@ -28,7 +28,7 @@ spec:
         - name: ghcr-auth
       containers:
         - name: cookbook
-          image: ghcr.io/bieniucieniu/cookbook:latest@sha256:9d0c287a8c0a944fbbc0bf8e43e6e065fdfc6cbf69bea1ef8b4ceceafbf31181 # {"$imagepolicy": "flux-system:cookbook"}
+          image: ghcr.io/bieniucieniu/cookbook:latest@sha256:18ddeda36d7f07032e8194705dd398cb7c214ed24b17ebc712b7d22008be3110 # {"$imagepolicy": "flux-system:cookbook"}
           ports:
             - name: http
               containerPort: 8080
