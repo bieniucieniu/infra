@@ -79,6 +79,16 @@ clusters/rpi/
 - **Domains:** public hostnames use `*.kurwidolek.com` (e.g. `breakout.kurwidolek.com`).
 - **Image automation:** Flux image reflector/automation controllers are in `flux-system/gotk-image-controllers.yaml`.
 
+## Cookbook (Helm)
+
+`apps/cookbook` deploys from the chart in the cookbook repo (`charts/cookbook` on `master`) instead of `workload.yaml` / `httproute.yaml`:
+
+- `gitrepository.yaml`: `GitRepository` `flux-system/cookbook`, only `charts/cookbook/`
+- `helmrelease.yaml`: values for this cluster (HTTPRoute, CNPG and SeaweedFS secrets, WorkOS). Image digests carry `{"$imagepolicy": "flux-system:<policy>:digest"}` setters, so image automation still bumps them
+- `namespace.yaml`, `postgres.yaml`, `seaweed.yaml`, `source.yaml` stay plain manifests. Keep the `Namespace` here: pruning it deletes the database
+
+A chart change on cookbook `master` rolls out on the next HelmRelease reconcile (`reconcileStrategy: Revision`).
+
 ## Adding a new app
 
 Use `clusters/rpi/apps/breakout/` as the reference implementation.

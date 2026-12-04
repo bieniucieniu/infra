@@ -1,0 +1,14 @@
+# The cookbook repo carries the chart (charts/cookbook).
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: cookbook
+  namespace: flux-system
+spec:
+  interval: 5m
+  url: https://github.com/bieniucieniu/cookbook.git
+  ref:
+    branch: master
+  ignore: |
+    /*
+    !/charts/cookbook/

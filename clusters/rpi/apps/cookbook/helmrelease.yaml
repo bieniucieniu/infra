@@ -1,0 +1,96 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cookbook
+  namespace: cookbook
+spec:
+  interval: 30m
+  timeout: 10m
+  chart:
+    spec:
+      chart: ./charts/cookbook
+      reconcileStrategy: Revision
+      sourceRef:
+        kind: GitRepository
+        name: cookbook
+        namespace: flux-system
+      interval: 5m
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+      remediateLastFailure: true
+  releaseName: cookbook
+  values:
+    fullnameOverride: cookbook
+    publicUrl: https://cookbook.kurwidolek.com
+    imagePullSecrets:
+      - name: ghcr-auth
+    serviceAccount:
+      create: false
+    httpRoute:
+      enabled: true
+      parentRefs:
+        - name: traefik-gateway
+          namespace: kube-system
+          sectionName: web
+      hostnames:
+        - cookbook.kurwidolek.com
+    api:
+      image:
+        repository: ghcr.io/bieniucieniu/cookbook
+        tag: latest
+        digest: sha256:18ddeda36d7f07032e8194705dd398cb7c214ed24b17ebc712b7d22008be3110 # {"$imagepolicy": "flux-system:cookbook:digest"}
+      env:
+        DATABASE_URL: postgresql://cookbook-rw.cookbook.svc:5432/cookbook
+        DATABASE_USER: "" # from cookbook-app below
+        DATABASE_MAX_POOL_SIZE: "5"
+        S3_ENDPOINT: http://seaweed-s3.seaweedfs.svc:8333
+        S3_BUCKET: cookbook
+        S3_ACCESS_KEY: "" # from cookbook-s3 below
+        WORKOS_AUTHKIT_DOMAIN: https://true-gust-61-staging.authkit.app
+      # cookbook-auth: WORKOS_CLIENT_ID, WORKOS_API_KEY, optional AGENT_TOKEN.
+      existingSecret: cookbook-auth
+      extraEnv:
+        - name: DATABASE_USER
+          valueFrom:
+            secretKeyRef:
+              name: cookbook-app
+              key: username
+        - name: DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: cookbook-app
+              key: password
+        - name: S3_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: cookbook-s3
+              key: accessKey
+        - name: S3_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: cookbook-s3
+              key: secretKey
+      resources:
+        requests:
+          cpu: 10m
+          memory: 128Mi
+        limits:
+          cpu: 500m
+          memory: 768Mi
+    web:
+      replicaCount: 1
+      image:
+        repository: ghcr.io/bieniucieniu/cookbook/web
+        tag: latest
+        digest: sha256:8f829dc248c19b7200dbbcca2ed34929e5cfdffacb3004ae0c17cec05ddb5e8b # {"$imagepolicy": "flux-system:cookbook-web:digest"}
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          cpu: 500m
+          memory: 256Mi
