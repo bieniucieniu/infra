@@ -46,6 +46,16 @@ spec:
       memory: 64Mi
     limits:
       memory: 256Mi
+  # Admin UI on port 23646. Not exposed: kubectl -n seaweedfs port-forward svc/seaweed-admin 23646
+  # Login comes from the seaweed-admin Secret (adminUser, adminPassword), created outside git.
+  admin:
+    credentialsSecret:
+      name: seaweed-admin
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
   s3:
     replicas: 1
     requests:
