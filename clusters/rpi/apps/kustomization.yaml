@@ -4,7 +4,6 @@ resources:
   - breakout
   - cookbook
   - cv-pdf
-  - headlamp
   - solidx
   - image-update-automation.yaml
   - cookbook-image-update-automation.yaml
