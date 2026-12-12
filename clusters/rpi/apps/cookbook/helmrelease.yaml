@@ -42,7 +42,7 @@ spec:
       image:
         repository: ghcr.io/bieniucieniu/cookbook
         tag: latest
-        digest: sha256:c7d6926a38d04a0234a09ae03e94828434f0bac73e0acde72020c20c2eea8894 # {"$imagepolicy": "flux-system:cookbook:digest"}
+        digest: sha256:d553efcf4c1f5b30f839ddf6e8ef860c1b21b12733d97b48c95ecb7ef32be06f # {"$imagepolicy": "flux-system:cookbook:digest"}
       env:
         DATABASE_URL: postgresql://cookbook-rw.cookbook.svc:5432/cookbook
         DATABASE_USER: "" # from cookbook-app below
