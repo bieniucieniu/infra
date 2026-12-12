@@ -74,12 +74,14 @@ spec:
             secretKeyRef:
               name: cookbook-s3
               key: secretKey
+      # JVM: the CPU limit sets how many cores it sees. 2 cores keeps JIT compilation and GC
+      # off the request threads, so warm-up after a restart is short.
       resources:
         requests:
-          cpu: 10m
+          cpu: 250m
           memory: 128Mi
         limits:
-          cpu: 500m
+          cpu: 2000m
           memory: 768Mi
     web:
       replicaCount: 1
