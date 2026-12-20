@@ -4,3 +4,4 @@ resources:
   - namespace.yaml
   - seaweed.yaml
   - reference-grant.yaml
+  - httproute.yaml

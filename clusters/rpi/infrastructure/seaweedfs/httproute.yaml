@@ -1,0 +1,21 @@
+# Public admin UI. Cloudflare Access protects seaweed-admin.kurwidolek.com, then SeaweedFS asks for its own login.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: seaweed-admin
+  namespace: seaweedfs
+spec:
+  parentRefs:
+    - name: traefik-gateway
+      namespace: kube-system
+      sectionName: web
+  hostnames:
+    - seaweed-admin.kurwidolek.com
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: seaweed-admin
+          port: 23646
