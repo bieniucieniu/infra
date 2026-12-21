@@ -88,7 +88,7 @@ spec:
       image:
         repository: ghcr.io/bieniucieniu/cookbook/web
         tag: latest
-        digest: sha256:6f3c6fa0941db888773a5dd08e687555783e5b9d52e2d1f84b8c68f19a8c4af4 # {"$imagepolicy": "flux-system:cookbook-web:digest"}
+        digest: sha256:453acf3eecbb06ab5bef73752162a290a5ff22ca9f9f88fe248fcbc24d5b5d9f # {"$imagepolicy": "flux-system:cookbook-web:digest"}
       resources:
         requests:
           cpu: 10m
