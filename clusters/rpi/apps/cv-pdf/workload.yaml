@@ -28,7 +28,7 @@ spec:
         - name: ghcr-auth
       containers:
         - name: cv-pdf
-          image: ghcr.io/bieniucieniu/cv-pdf:latest@sha256:0ede5ad31a40e37c575170d305df99c9c9c5b8aad4f79f92a95e559352278527 # {"$imagepolicy": "flux-system:cv-pdf"}
+          image: ghcr.io/bieniucieniu/cv-pdf:latest@sha256:64f6f36c1ebd34d473c75ab4013870ce6cf3510edae9bddb89092feac1d822b3 # {"$imagepolicy": "flux-system:cv-pdf"}
           ports:
             - name: http
               containerPort: 8080
