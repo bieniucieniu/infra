@@ -26,7 +26,7 @@ spec:
     spec:
       containers:
         - name: breakout
-          image: ghcr.io/bieniucieniu/breakout:latest@sha256:68d84d74d4fc2e3fa1d10849e0c65225162e74fc62b4fb5114f7edc6610e1c30 # {"$imagepolicy": "flux-system:breakout"}
+          image: ghcr.io/bieniucieniu/breakout:latest@sha256:580b1f195be669fe3daf13bf5cbbc27bc61abed6ad06b7f8fa2624ec28e22501 # {"$imagepolicy": "flux-system:breakout"}
           ports:
             - name: http
               containerPort: 8080
