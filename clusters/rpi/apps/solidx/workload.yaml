@@ -28,7 +28,7 @@ spec:
         - name: ghcr-auth
       containers:
         - name: solidx
-          image: ghcr.io/bieniucieniu/solidx/web:latest@sha256:f5065b245a4d81ad3dba811c51c0f5687d8564554eddad4c5e8721c595885078 # {"$imagepolicy": "flux-system:solidx"}
+          image: ghcr.io/bieniucieniu/solidx/web:latest@sha256:5e6e670104251b5705bdb942268e9c3bbb34f645aa7aeeed0581aecafe1a3bdb # {"$imagepolicy": "flux-system:solidx"}
           ports:
             - name: http
               containerPort: 8080
